@@ -20,7 +20,13 @@ crewai install
 ```
 ### Customizing
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+**No API key is needed.** All three agents run on a local model through [Ollama](https://ollama.com): `crew.py` sets `LLM(model="ollama/deepseek-r1:1.5b", base_url="http://localhost:11434")`. Before `crewai run`, install Ollama, pull the model and leave Ollama running:
+
+```bash
+ollama pull deepseek-r1:1.5b
+```
+
+To use a hosted model instead, change the `llm` in `src/my_first_agents/crew.py` and put that provider's key (for example `OPENAI_API_KEY`) in a `.env` file.
 
 - Modify `src/my_first_agents/config/agents.yaml` to define your agents
 - Modify `src/my_first_agents/config/tasks.yaml` to define your tasks
@@ -37,11 +43,11 @@ $ crewai run
 
 This command initializes the my-first-agents Crew, assembling the agents and assigning them tasks as defined in your configuration.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+Unmodified, it researches the topic set in `src/my_first_agents/main.py` ("Local LLMs with Ollama"), then writes `report.md` (reporting task) and `edited_report.md` (editing task) in this folder. The copies committed here are from an earlier run.
 
 ## Understanding Your Crew
 
-The my-first-agents Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+The my-first-agents Crew has three agents (`researcher`, `reporting_analyst`, `editing_agent` in `config/agents.yaml`) that run three tasks in order (`research_task`, `reporting_task`, `editing_task` in `config/tasks.yaml`). The agents have no tools, so the "research" comes from what the local model already knows, not from the web.
 
 ## Support
 
